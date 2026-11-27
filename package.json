@@ -1,6 +1,6 @@
 {
-  "name": "mcbe-rawtext-maker",
-  "version": "0.1.0-alpha",
+  "name": "mcbe-rawtext-generator",
+  "version": "0.1.0",
   "description": "A RawText JSON Generator for Minecraft Bedrock Edition.",
   "type": "module",
   "main": "dist/index.js",
@@ -21,6 +21,7 @@
     "minecraft",
     "bedrock",
     "rawtext",
+    "tellraw",
     "text",
     "json",
     "gen",
@@ -34,9 +35,9 @@
   },
   "homepage": "https://github.com/Kevin20180/mcbe-rawtext-generator#readme",
   "devDependencies": {
-    "typescript": "^6.0.3"
+    "typescript": "^5.9.3"
   },
   "dependencies": {
-    "@types/node": "^26.1.1"
+    "@types/node": "^22.20.7"
   }
 }
