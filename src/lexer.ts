@@ -6,19 +6,17 @@ export interface Token {
 export type TokenType = 'text' | 'translate_key';
 
 export function lexer(code: string): Token[] {
-	code = code + ' ';
-
 	let tokens: Token[] = [];
 	let nextToken: Token = { type: 'text', content: '' }
 
 	for(let i = 0; i < code.length; i++) {
 		let char = code[i];
-		
+
 		switch(nextToken.type) {
 			case 'text':
 				switch(char) {
 					case '%':
-						tokens.push(nextToken);
+						if(nextToken.content.length > 0) tokens.push(nextToken);
 						nextToken = { type: 'translate_key', content: '' }
 						break;
 					default:
@@ -38,6 +36,8 @@ export function lexer(code: string): Token[] {
 				break;
 		}
 	}
+
+	if(nextToken.content.length > 0) tokens.push(nextToken);
 
 	return tokens;
 }
